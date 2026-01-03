@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INSATU - SMAN 1 Klaten</title>
+    <style>
+        :root {
+            --primary: #003366; /* Biru Identitas Sekolah */
+            --secondary: #f4f4f9;
+            --accent: #ffcc00; /* Warna Emas untuk Poin */
+            --success: #28a745;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--secondary);
+            margin: 0;
+            color: #333;
+        }
+
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+        }
+
+        /* Card Style */
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .profile-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 5px solid var(--accent);
+        }
+
+        .badge {
+            background: var(--accent);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+
+        button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            opacity: 0.8;
+        }
+
+        .market-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        #log {
+            background: #222;
+            color: #0f0;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 0.85em;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>INSATU DIGITAL</h1>
+    <p>Platform Warga SMAN 1 Klaten</p>
+</header>
+
+<div class="container">
+    <div class="card profile-section">
+        <div>
+            <h2 id="user-name">Memuat...</h2>
+            <p>Level: <span id="user-level" class="badge">Bronze</span></p>
+        </div>
+        <div style="text-align: right;">
+            <p style="margin:0;">Poin Kamu:</p>
+            <h1 id="user-points" style="margin:0; color: var(--primary);">0</h1>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>🛒 Kantin Digital</h3>
+        <div class="market-item">
+            <span>Roti Bakar (Rp 5.000)</span>
+            <button onclick="beliProduk('Roti Bakar', 5000)">Beli</button>
+        </div>
+        <div class="market-item">
+            <span>Gantungan Kunci Smansa (Rp 10.000)</span>
+            <button onclick="beliProduk('Gantungan Kunci', 10000, true)">Beli (+Eco Poin)</button>
+        </div>
+        <p><small>*Opsi Eco Poin: Bawa tas belanja/tumbler sendiri.</small></p>
+    </div>
+
+    <div class="card">
+        <h3>🎮 Tantangan Harian</h3>
+        <p>Jawab kuis sekolah untuk dapat +20 Poin!</p>
+        <button onclick="mainQuiz()" style="background: var(--success);">Main Quiz</button>
+    </div>
+
+    <h3>Aktivitas Terbaru</h3>
+    <div id="log">
+        > Sistem Insatu siap...
+    </div>
+</div>
+
+<script>
+    // DATA DATABASE SEDERHANA
+    let userData = {
+        nama: "Fawwaza",
+        poin: 150,
+        level: "Bronze"
+    };
+
+    // FUNGSI UPDATE TAMPILAN
+    function updateUI() {
+        document.getElementById('user-name').innerText = "Halo, " + userData.nama;
+        document.getElementById('user-points').innerText = userData.poin;
+        
+        // Logika Leveling
+        if(userData.poin >= 500) userData.level = "Gold 🏆";
+        else if(userData.poin >= 200) userData.level = "Silver 🥈";
+        else userData.level = "Bronze 🥉";
+        
+        document.getElementById('user-level').innerText = userData.level;
+    }
+
+    // FUNGSI NOTIFIKASI LOG
+    function addLog(pesan) {
+        const logDiv = document.getElementById('log');
+        logDiv.innerHTML += `<br>> ${pesan}`;
+        logDiv.scrollTop = logDiv.scrollHeight;
+    }
+
+    // FUNGSI BELI
+    function beliProduk(nama, harga, eco) {
+        let bonus = 10;
+        if(eco) bonus += 40; // Bonus aksi lingkungan
+
+        userData.poin += bonus;
+        addLog(`Berhasil membeli ${nama}. Poin +${bonus}`);
+        updateUI();
+    }
+
+    // FUNGSI QUIZ
+    function mainQuiz() {
+        const soal = confirm("Apakah SMAN 1 Klaten sekolah berprestasi?");
+        if(soal) {
+            userData.poin += 20;
+            addLog("Kuis Berhasil! +20 Poin.");
+        } else {
+            addLog("Kuis gagal. Coba lagi!");
+        }
+        updateUI();
+    }
+
+    // Jalankan UI pertama kali
+    updateUI();
+</script>
+
+</body>
+</html>
